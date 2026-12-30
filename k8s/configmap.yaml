@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: quizz-config
+data:
+  DATA_DIR: "/data"
+

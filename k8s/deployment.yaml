@@ -1,3 +1,4 @@
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -17,3 +18,16 @@ spec:
           image: ghcr.io/lawndlwd/quizz:latest
           ports:
             - containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: quizz-config
+            - secretRef:
+                name: quizz-secret
+          volumeMounts:
+            - name: quizz-storage
+              mountPath: /data
+      volumes:
+        - name: quizz-storage
+          persistentVolumeClaim:
+            claimName: quizz-data
+
