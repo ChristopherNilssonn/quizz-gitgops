@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quizz
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: quizz
+  template:
+    metadata:
+      labels:
+        app: quizz
+    spec:
+      containers:
+        - name: quizz
+          image: ghcr.io/lawndlwd/quizz:latest
+          ports:
+            - containerPort: 3000
